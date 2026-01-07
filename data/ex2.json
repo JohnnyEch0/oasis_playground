@@ -1,0 +1,278 @@
+{
+    "columns": [
+        {
+            "nodeType": "Person",
+            "property": "nachname"
+        },
+        {
+            "nodeType": "Person",
+            "property": "vorname"
+        },
+        {
+            "nodeType": "Spezies",
+            "property": "spezies"
+        },
+        {
+            "nodeType": "Spezies",
+            "property": "\u00dcberspezies"
+        },
+        {
+            "nodeType": "Tier",
+            "property": "name"
+        }
+    ],
+    "rows": [
+        {
+            "cells": [
+                {
+                    "nodeId": 0,
+                    "nodeType": "Person",
+                    "value": "Stief"
+                },
+                {
+                    "nodeId": 0,
+                    "nodeType": "Person",
+                    "value": "John"
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Tier",
+                    "value": null
+                }
+            ],
+            "relations": [
+                {
+                    "fromId": 0,
+                    "relation": "BELEGT",
+                    "toId": 1
+                }
+            ]
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": 2,
+                    "nodeType": "Person",
+                    "value": "Curie"
+                },
+                {
+                    "nodeId": 2,
+                    "nodeType": "Person",
+                    "value": "Marie"
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Tier",
+                    "value": null
+                }
+            ],
+            "relations": [
+                {
+                    "fromId": 2,
+                    "relation": "BELEGT",
+                    "toId": 3
+                }
+            ]
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": 5,
+                    "nodeType": "Spezies",
+                    "value": "Katze"
+                },
+                {
+                    "nodeId": 5,
+                    "nodeType": "Spezies",
+                    "value": "S\u00e4uger"
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Tier",
+                    "value": null
+                }
+            ],
+            "relations": []
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": 8,
+                    "nodeType": "Spezies",
+                    "value": "B\u00e4r"
+                },
+                {
+                    "nodeId": 8,
+                    "nodeType": "Spezies",
+                    "value": "S\u00e4uger"
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Tier",
+                    "value": null
+                }
+            ],
+            "relations": []
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": 4,
+                    "nodeType": "Tier",
+                    "value": "Mauzi"
+                }
+            ],
+            "relations": []
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": 6,
+                    "nodeType": "Tier",
+                    "value": "Mandy"
+                }
+            ],
+            "relations": []
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": 7,
+                    "nodeType": "Tier",
+                    "value": "Bruno"
+                }
+            ],
+            "relations": []
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Person",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": null,
+                    "nodeType": "Spezies",
+                    "value": null
+                },
+                {
+                    "nodeId": 9,
+                    "nodeType": "Tier",
+                    "value": "Sammy"
+                }
+            ],
+            "relations": []
+        }
+    ]
+}

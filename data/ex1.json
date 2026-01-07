@@ -1,0 +1,100 @@
+{
+    "columns": [
+        {
+            "nodeType": "Spezies",
+            "property": "spezies"
+        },
+        {
+            "nodeType": "Spezies",
+            "property": "\u00dcberspezies"
+        },
+        {
+            "nodeType": "Tier",
+            "property": "name"
+        }
+    ],
+    "rows": [
+        {
+            "cells": [
+                {
+                    "nodeId": 5,
+                    "nodeType": "Spezies",
+                    "value": "Katze"
+                },
+                {
+                    "nodeId": 5,
+                    "nodeType": "Spezies",
+                    "value": "S\u00e4uger"
+                },
+                {
+                    "nodeId": 4,
+                    "nodeType": "Tier",
+                    "value": "Mauzi"
+                }
+            ],
+            "relations": [
+                {
+                    "fromId": 4,
+                    "relation": "GEH\u00d6RT_ZU",
+                    "toId": 5
+                },
+                {
+                    "fromId": 5,
+                    "relation": "VERTRETER",
+                    "toId": 4
+                },
+                {
+                    "fromId": 5,
+                    "relation": "VERTRETER",
+                    "toId": 6
+                },
+                {
+                    "fromId": 6,
+                    "relation": "GEH\u00d6RT_ZU",
+                    "toId": 5
+                }
+            ]
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": 8,
+                    "nodeType": "Spezies",
+                    "value": "B\u00e4r"
+                },
+                {
+                    "nodeId": 8,
+                    "nodeType": "Spezies",
+                    "value": "S\u00e4uger"
+                },
+                {
+                    "nodeId": 7,
+                    "nodeType": "Tier",
+                    "value": "Bruno"
+                }
+            ],
+            "relations": [
+                {
+                    "fromId": 7,
+                    "relation": "GEH\u00d6RT_ZU",
+                    "toId": 8
+                },
+                {
+                    "fromId": 8,
+                    "relation": "VERTRETER",
+                    "toId": 7
+                },
+                {
+                    "fromId": 8,
+                    "relation": "VERTRETER",
+                    "toId": 9
+                },
+                {
+                    "fromId": 9,
+                    "relation": "GEH\u00d6RT_ZU",
+                    "toId": 8
+                }
+            ]
+        }
+    ]
+}

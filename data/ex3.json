@@ -1,0 +1,220 @@
+{
+    "columns": [
+        {
+            "nodeType": "Class",
+            "property": "class_code"
+        },
+        {
+            "nodeType": "Class",
+            "property": "title"
+        },
+        {
+            "nodeType": "Student",
+            "property": "f_name"
+        },
+        {
+            "nodeType": "Student",
+            "property": "l_name"
+        },
+        {
+            "nodeType": "Student",
+            "property": "student_id"
+        }
+    ],
+    "rows": [
+        {
+            "cells": [
+                {
+                    "nodeId": 88,
+                    "nodeType": "Class",
+                    "value": "CHEM321"
+                },
+                {
+                    "nodeId": 88,
+                    "nodeType": "Class",
+                    "value": "Introduction to Chemistry"
+                },
+                {
+                    "nodeId": 91,
+                    "nodeType": "Student",
+                    "value": "Charlie"
+                },
+                {
+                    "nodeId": 91,
+                    "nodeType": "Student",
+                    "value": "Johnson"
+                },
+                {
+                    "nodeId": 91,
+                    "nodeType": "Student",
+                    "value": "595103e1-e6f4-48e3-b5d7-a4e6e9df7846"
+                }
+            ],
+            "relations": [
+                {
+                    "fromId": 91,
+                    "relation": "ENROLLED_IN",
+                    "toId": 88
+                },
+                {
+                    "fromId": 93,
+                    "relation": "ENROLLED_IN",
+                    "toId": 88
+                },
+                {
+                    "fromId": 94,
+                    "relation": "ENROLLED_IN",
+                    "toId": 88
+                },
+                {
+                    "fromId": 95,
+                    "relation": "ENROLLED_IN",
+                    "toId": 88
+                },
+                {
+                    "fromId": 96,
+                    "relation": "ENROLLED_IN",
+                    "toId": 88
+                },
+                {
+                    "fromId": 97,
+                    "relation": "ENROLLED_IN",
+                    "toId": 88
+                }
+            ]
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": 89,
+                    "nodeType": "Class",
+                    "value": "CHEM447"
+                },
+                {
+                    "nodeId": 89,
+                    "nodeType": "Class",
+                    "value": "Introduction to Chemistry"
+                },
+                {
+                    "nodeId": 92,
+                    "nodeType": "Student",
+                    "value": "Diana"
+                },
+                {
+                    "nodeId": 92,
+                    "nodeType": "Student",
+                    "value": "Miller"
+                },
+                {
+                    "nodeId": 92,
+                    "nodeType": "Student",
+                    "value": "d07aaebe-8f32-423f-90ef-f7f791866f65"
+                }
+            ],
+            "relations": [
+                {
+                    "fromId": 92,
+                    "relation": "ENROLLED_IN",
+                    "toId": 89
+                }
+            ]
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": 87,
+                    "nodeType": "Class",
+                    "value": "MATH498"
+                },
+                {
+                    "nodeId": 87,
+                    "nodeType": "Class",
+                    "value": "Introduction to Mathematics"
+                },
+                {
+                    "nodeId": 93,
+                    "nodeType": "Student",
+                    "value": "Grace"
+                },
+                {
+                    "nodeId": 93,
+                    "nodeType": "Student",
+                    "value": "Williams"
+                },
+                {
+                    "nodeId": 93,
+                    "nodeType": "Student",
+                    "value": "03c3e0af-ecdd-4da8-9014-8f57564762bc"
+                }
+            ],
+            "relations": [
+                {
+                    "fromId": 93,
+                    "relation": "ENROLLED_IN",
+                    "toId": 87
+                },
+                {
+                    "fromId": 94,
+                    "relation": "ENROLLED_IN",
+                    "toId": 87
+                },
+                {
+                    "fromId": 96,
+                    "relation": "ENROLLED_IN",
+                    "toId": 87
+                },
+                {
+                    "fromId": 97,
+                    "relation": "ENROLLED_IN",
+                    "toId": 87
+                }
+            ]
+        },
+        {
+            "cells": [
+                {
+                    "nodeId": 90,
+                    "nodeType": "Class",
+                    "value": "CS363"
+                },
+                {
+                    "nodeId": 90,
+                    "nodeType": "Class",
+                    "value": "Introduction to Computer Science"
+                },
+                {
+                    "nodeId": 93,
+                    "nodeType": "Student",
+                    "value": "Grace"
+                },
+                {
+                    "nodeId": 93,
+                    "nodeType": "Student",
+                    "value": "Williams"
+                },
+                {
+                    "nodeId": 93,
+                    "nodeType": "Student",
+                    "value": "03c3e0af-ecdd-4da8-9014-8f57564762bc"
+                }
+            ],
+            "relations": [
+                {
+                    "fromId": 93,
+                    "relation": "ENROLLED_IN",
+                    "toId": 90
+                },
+                {
+                    "fromId": 96,
+                    "relation": "ENROLLED_IN",
+                    "toId": 90
+                },
+                {
+                    "fromId": 97,
+                    "relation": "ENROLLED_IN",
+                    "toId": 90
+                }
+            ]
+        }
+    ]
+}
