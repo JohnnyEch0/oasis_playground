@@ -137,32 +137,9 @@ def dump_neo4j_to_json(
 import pandas as pd
 from typing import Dict, List, Union, Optional
 
-
-def convert_db_json_to_table(
-    json_data: Dict,
-    node_types: Union[str, List[str]] = "all",
-    relationships: Union[str, List[str]] = "all",
-    primary_node: Optional[str] = None,
-    primary_property: Optional[str] = None
-) -> pd.DataFrame:
-    """
-    Convert a Neo4j JSON structure to a tabular format.
-
-    Args:
-        json_data: Dict with 'nodes' and 'relationships' keys
-        node_types: "all" or list of node label types to include
-        relationships: "all" or list of relationship types to include
-        primary_node: Node label to use as primary (leftmost columns)
-        primary_property: Property to sort primary nodes by
-
-    Returns:
-        pandas DataFrame with flattened graph structure
-    """
-
-    # Parse nodes and create lookup dictionaries
-    nodes_by_id = {}
-    nodes_by_label = {}
-
+def node_lookups(json_data: Dict, node_types: str | List[str] ) ->tuple[Dict, Dict]:
+    nodes_by_id: Dict = {}
+    nodes_by_label: Dict = {}
     for node in json_data.get("nodes", []):
         node_id = node['id']
         label = node['labels'][0] if node['labels'] else 'Unknown'
@@ -180,10 +157,12 @@ def convert_db_json_to_table(
         if label not in nodes_by_label:
             nodes_by_label[label] = []
         nodes_by_label[label].append(node_id)
+    return nodes_by_id, nodes_by_label
 
-    # Parse relationships
-    rels_by_start = {}
-    rels_by_type = {}
+
+def relationship_lookups(json_data: Dict, relationships: str | List[str], nodes_by_id:Dict) -> tuple[Dict, Dict]:
+    rels_by_start: Dict = {}
+    rels_by_type: Dict = {}
 
     for rel in json_data.get("relationships", []):
         rel_type = rel['type']
@@ -210,6 +189,37 @@ def convert_db_json_to_table(
         if rel_type not in rels_by_type:
             rels_by_type[rel_type] = []
         rels_by_type[rel_type].append(rel)
+
+    return rels_by_start, rels_by_type
+
+def convert_db_json_to_table(
+    json_data: Dict,
+    node_types: str | List[str] = "all",
+    relationships: str | List[str] = "all",
+    primary_node: Optional[str] = None,
+    primary_property: Optional[str] = None
+) -> pd.DataFrame:
+    """
+    Convert a Neo4j JSON structure to a tabular format.
+
+    Args:
+        json_data: Dict with 'nodes' and 'relationships' keys
+        node_types: "all" or list of node label types to include
+        relationships: "all" or list of relationship types to include
+        primary_node: Node label to use as primary (leftmost columns)
+        primary_property: Property to sort primary nodes by
+
+    Returns:
+        pandas DataFrame with flattened graph structure
+    """
+
+    # Parse nodes and create lookup dictionaries
+    nodes_by_id, nodes_by_label = node_lookups(json_data, node_types)
+
+    # Parse relationships
+    rels_by_start, rels_by_type = relationship_lookups(json_data, relationships, nodes_by_id)
+
+
 
     # Build table rows
     rows = []

@@ -33,7 +33,7 @@ def print_json_table(data: dict):
     print(separator())
 
 def print_graph_dict(db_dict):
-
+    print("#### Step 1: Extracting Raw Nodes+Relations from the DB ####")
     LIM = "_____"
     print(f"\n{LIM}{LIM}Graph as Dictionary{LIM}{LIM}")
     for k,v in db_dict.items() :
