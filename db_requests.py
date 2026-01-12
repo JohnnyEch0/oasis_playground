@@ -201,15 +201,24 @@ def relationship_lookups(json_data: Dict, relationships: str | List[str], nodes_
     logger.info(f"relationship_lookups(): \n    {rels_by_start=}\n    {rels_by_type=} \n")
     return rels_by_start, rels_by_type
 
-
-def label_prefixes(primary_label, connected_label):
+def label_prefixes(primary_label: str, connected_label: str) -> tuple[str, str]:
     if primary_label == connected_label:
+        # If same label, use "source_" and "target_" prefixes
         start_prefix = f"source_{primary_label}"
         end_prefix = f"target_{connected_label}"
     else:
         start_prefix = primary_label
         end_prefix = connected_label
     return start_prefix, end_prefix
+
+def add_nodes_to_row(node_data:Dict, row:Dict ,prefix:str) -> Dict:
+    for key, val in node_data.items():
+        if key != 'id' and key != 'label':
+            row[f"{prefix}_{key}"] = val
+    return row
+
+
+
 
 def convert_db_json_to_table(
     json_data: Dict,
@@ -271,12 +280,16 @@ def convert_db_json_to_table(
 
                     # Determine prefix for start and end nodes
                     start_prefix, end_prefix = label_prefixes(primary_data['label'], connected_node['label'])
-                    # If same label, use "source_" and "target_" prefixes
+
 
                     # Add primary node properties with prefix
+                    row = add_nodes_to_row(primary_data, row=row, prefix=start_prefix)
+
+                    """
                     for key, val in primary_data.items():
                         if key != 'id' and key != 'label':
                             row[f"{start_prefix}_{key}"] = val
+                    """
 
                     # Add relationship type
                     row['relationship'] = rel['type']
@@ -286,9 +299,10 @@ def convert_db_json_to_table(
                         row[f"rel_{key}"] = val
 
                     # Add connected node properties with prefix
-                    for key, val in connected_node.items():
-                        if key != 'id' and key != 'label':
-                            row[f"{end_prefix}_{key}"] = val
+                    row = add_nodes_to_row(connected_node, row=row, prefix=end_prefix)
+                    # for key, val in connected_node.items():
+                    #     if key != 'id' and key != 'label':
+                    #         row[f"{end_prefix}_{key}"] = val
 
                     rows.append(row)
             else:
@@ -312,13 +326,14 @@ def convert_db_json_to_table(
 
                 # Determine prefix for start and end nodes
                 # If same label, use "source_" and "target_" prefixes
-                start_prefix, end_prefix = label_prefixes(primary_data['label'], connected_node['label'])
+                start_prefix, end_prefix = label_prefixes(start_node['label'], end_node['label'])
 
 
                 # Add start node properties
-                for key, val in start_node.items():
-                    if key != 'id' and key != 'label':
-                        row[f"{start_prefix}_{key}"] = val
+                row = add_nodes_to_row(start_node, row=row, prefix=start_prefix)
+                # for key, val in start_node.items():
+                #     if key != 'id' and key != 'label':
+                #         row[f"{start_prefix}_{key}"] = val
 
                 # Add relationship
                 row['relationship'] = rel_type
@@ -328,9 +343,11 @@ def convert_db_json_to_table(
                     row[f"rel_{key}"] = val
 
                 # Add end node properties
-                for key, val in end_node.items():
-                    if key != 'id' and key != 'label':
-                        row[f"{end_prefix}_{key}"] = val
+                row = add_nodes_to_row(end_node, row=row, prefix=end_prefix)
+
+                # for key, val in end_node.items():
+                #     if key != 'id' and key != 'label':
+                #         row[f"{end_prefix}_{key}"] = val
 
                 rows.append(row)
 
