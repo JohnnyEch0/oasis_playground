@@ -136,10 +136,14 @@ def dump_neo4j_to_json(
 
 import pandas as pd
 from typing import Dict, List, Union, Optional
+import logging
+logger = logging.getLogger("Main")
 
-def node_lookups(json_data: Dict, node_types: str | List[str] ) ->tuple[Dict, Dict]:
+def node_lookups(json_data: Dict, node_types: str | List[str] ) -> tuple[Dict, Dict]:
+    """ Creates 2 Dictionaries from the node data, indexable by id or node lable respectively """
     nodes_by_id: Dict = {}
     nodes_by_label: Dict = {}
+
     for node in json_data.get("nodes", []):
         node_id = node['id']
         label = node['labels'][0] if node['labels'] else 'Unknown'
@@ -157,6 +161,8 @@ def node_lookups(json_data: Dict, node_types: str | List[str] ) ->tuple[Dict, Di
         if label not in nodes_by_label:
             nodes_by_label[label] = []
         nodes_by_label[label].append(node_id)
+
+    logger.info(f"node_lookups(): \n    {nodes_by_id=}\n    {nodes_by_label=} \n")
     return nodes_by_id, nodes_by_label
 
 
@@ -190,6 +196,7 @@ def relationship_lookups(json_data: Dict, relationships: str | List[str], nodes_
             rels_by_type[rel_type] = []
         rels_by_type[rel_type].append(rel)
 
+    logger.info(f"relationship_lookups(): \n    {rels_by_start=}\n    {rels_by_type=} \n")
     return rels_by_start, rels_by_type
 
 def convert_db_json_to_table(

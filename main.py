@@ -1,8 +1,13 @@
 from neo4j import GraphDatabase, RoutingControl
 import sys
+import logging
 
 import db_requests
 import printers
+
+
+logger = logging.getLogger("Main")
+logging.basicConfig(level=logging.INFO)
 
 URI = "neo4j://localhost:7687"
 AUTH = ("neo4j" , "testTEST12345678")
