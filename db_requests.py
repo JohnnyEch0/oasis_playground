@@ -139,6 +139,9 @@ from typing import Dict, List, Union, Optional
 import logging
 logger = logging.getLogger("Main")
 
+"""
+====== Table Construction ======
+"""
 def node_lookups(json_data: Dict, node_types: str | List[str] ) -> tuple[Dict, Dict]:
     """ Creates 2 Dictionaries from the node data, indexable by id or node lable respectively """
     nodes_by_id: Dict = {}
@@ -164,7 +167,6 @@ def node_lookups(json_data: Dict, node_types: str | List[str] ) -> tuple[Dict, D
 
     logger.info(f"node_lookups(): \n    {nodes_by_id=}\n    {nodes_by_label=} \n")
     return nodes_by_id, nodes_by_label
-
 
 def relationship_lookups(json_data: Dict, relationships: str | List[str], nodes_by_id:Dict) -> tuple[Dict, Dict]:
     rels_by_start: Dict = {}
@@ -199,12 +201,22 @@ def relationship_lookups(json_data: Dict, relationships: str | List[str], nodes_
     logger.info(f"relationship_lookups(): \n    {rels_by_start=}\n    {rels_by_type=} \n")
     return rels_by_start, rels_by_type
 
+
+def label_prefixes(primary_label, connected_label):
+    if primary_label == connected_label:
+        start_prefix = f"source_{primary_label}"
+        end_prefix = f"target_{connected_label}"
+    else:
+        start_prefix = primary_label
+        end_prefix = connected_label
+    return start_prefix, end_prefix
+
 def convert_db_json_to_table(
     json_data: Dict,
     node_types: str | List[str] = "all",
     relationships: str | List[str] = "all",
     primary_node: Optional[str] = None,
-    primary_property: Optional[str] = None
+    sort_by_prop: Optional[str] = None
 ) -> pd.DataFrame:
     """
     Convert a Neo4j JSON structure to a tabular format.
@@ -214,7 +226,7 @@ def convert_db_json_to_table(
         node_types: "all" or list of node label types to include
         relationships: "all" or list of relationship types to include
         primary_node: Node label to use as primary (leftmost columns)
-        primary_property: Property to sort primary nodes by
+        sort_by_prop: Property to sort primary nodes by
 
     Returns:
         pandas DataFrame with flattened graph structure
@@ -226,20 +238,24 @@ def convert_db_json_to_table(
     # Parse relationships
     rels_by_start, rels_by_type = relationship_lookups(json_data, relationships, nodes_by_id)
 
-
-
     # Build table rows
     rows = []
+
+    logging.info(f"convert_db_json_to_table():")
+    """BUG:
+    When request: primary node = "Classes", we do get ONLY the classes, not the classes as first column
+    """
 
     # Determine primary node type
     if primary_node and primary_node in nodes_by_label:
         primary_nodes = nodes_by_label[primary_node]
+        logging.info(f"convert_db_json_to_table(): {primary_node=} requested and found")
 
-        # Sort by primary_property if specified
-        if primary_property:
+        # Sort by sort_by_prop if specified
+        if sort_by_prop:
             primary_nodes = sorted(
                 primary_nodes,
-                key=lambda nid: nodes_by_id[nid].get(primary_property, '')
+                key=lambda nid: nodes_by_id[nid].get(sort_by_prop, '')
             )
 
         # Build rows with primary node first
@@ -254,13 +270,8 @@ def convert_db_json_to_table(
                     row = {}
 
                     # Determine prefix for start and end nodes
+                    start_prefix, end_prefix = label_prefixes(primary_data['label'], connected_node['label'])
                     # If same label, use "source_" and "target_" prefixes
-                    if primary_data['label'] == connected_node['label']:
-                        start_prefix = f"source_{primary_data['label']}"
-                        end_prefix = f"target_{connected_node['label']}"
-                    else:
-                        start_prefix = primary_data['label']
-                        end_prefix = connected_node['label']
 
                     # Add primary node properties with prefix
                     for key, val in primary_data.items():
@@ -289,6 +300,8 @@ def convert_db_json_to_table(
                 rows.append(row)
 
     else:
+        if primary_node:
+            logging.warning(f"convert_db_json_to_table(): {primary_node=} was requested but was not found.")
         # No primary node specified - create rows for all relationships
         for rel_type, rel_list in rels_by_type.items():
             for rel in rel_list:
@@ -299,12 +312,8 @@ def convert_db_json_to_table(
 
                 # Determine prefix for start and end nodes
                 # If same label, use "source_" and "target_" prefixes
-                if start_node['label'] == end_node['label']:
-                    start_prefix = f"source_{start_node['label']}"
-                    end_prefix = f"target_{end_node['label']}"
-                else:
-                    start_prefix = start_node['label']
-                    end_prefix = end_node['label']
+                start_prefix, end_prefix = label_prefixes(primary_data['label'], connected_node['label'])
+
 
                 # Add start node properties
                 for key, val in start_node.items():
@@ -360,3 +369,4 @@ def convert_db_json_to_table(
         df = df[primary_cols + rel_col + rel_prop_cols + other_cols]
 
     return df
+

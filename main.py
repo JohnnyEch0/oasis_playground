@@ -42,7 +42,7 @@ if __name__ == "__main__":
     db_to_json = db_requests.dump_neo4j_to_json(driver=GraphDatabase.driver(URI, auth=AUTH))
     printers.print_graph_dict(db_to_json[0])
 
-    table = db_requests.convert_db_json_to_table(db_to_json[0])
+    table = db_requests.convert_db_json_to_table(db_to_json[0], primary_node="Student", sort_by_prop="class_code")
     print(table)
     main()
 
