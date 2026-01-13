@@ -39,12 +39,17 @@ if __name__ == "__main__":
     db_requests.print_graph_summary(driver=GraphDatabase.driver(URI, auth=AUTH))
 
     # Simple pronting of Nodes and Relationships
-    db_to_json = db_requests.dump_neo4j_to_json(driver=GraphDatabase.driver(URI, auth=AUTH))
-    printers.print_graph_dict(db_to_json[0])
+    # db_to_json = db_requests.dump_neo4j_to_json(driver=GraphDatabase.driver(URI, auth=AUTH))
+    # printers.print_graph_dict(db_to_json[0])
 
-    table = db_requests.convert_db_json_to_table(db_to_json[0], primary_node="Student", sort_by_prop="class_code")
-    print(table)
-    print(table.to_json())
-    print(table.to_html())
+    # table = db_requests.convert_db_json_to_table(db_to_json[0], primary_node="Student", sort_by_prop="class_code")
+    # print(table)
+    # print(table.to_json())
+    # print(table.to_html())
+    students = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Student"])
+    classes = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Class"])
+    enrolled = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Student"], rel_types=["ENROLLED_IN"])
+    printers.print_graph_dict(enrolled)
+
     main()
 

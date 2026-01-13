@@ -1,5 +1,7 @@
 from neo4j import Driver
 import json
+import logging
+logger = logging.getLogger("Main")
 
 
 def print_graph_summary(driver: Driver) -> None:
@@ -81,7 +83,97 @@ def print_graph_summary(driver: Driver) -> None:
 
         print("\n===================================\n")
 
+def neo4j_query(
+        driver: Driver,
+        node_labels: list[str] | None = None,
+        node_filters: dict | None = None,
+        rel_types: list[str] | None = None,
+        format: str = "dict"
+):
+    """
+    Perform a Neo4j query to extract nodes and relationships based on specified criteria.
 
+    Args:
+        driver: Neo4j Driver instance
+        node_labels: List of node labels to filter by (None for all)
+        node_filters: Dictionary of property filters for nodes (None for no filters)
+        rel_types: List of relationship types to filter by (None for all)
+        format: Output format ("json" only supported currently)
+
+    Returns:
+        Data in specified format
+    """
+    logger.info(f"neo4j_query(\n    {node_labels=}\n    {node_filters=}\n    {rel_types=}\n    {format=}\n):")
+
+    # Build node pattern
+    node_pattern = "n"
+    if node_labels:
+        node_pattern += ":" + ":".join(node_labels)
+
+    # Build WHERE clause for filters
+    where_clauses = []
+    params = {}
+    if node_filters:
+        for i, (key, value) in enumerate(node_filters.items()):
+            param_name = f"filter_{i}"
+            where_clauses.append(f"n.`{key}` = ${param_name}")
+            params[param_name] = value
+
+    where_clause = f" WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
+
+    # Build relationship pattern
+    if rel_types:
+        rel_pattern = f"-[r:{':'.join(rel_types)}]->(m)"
+    else:
+        rel_pattern = "-[r]->(m)"
+
+    # Build complete query - collect unique nodes and relationships
+    cypher = f"""
+    MATCH ({node_pattern}){where_clause}
+    OPTIONAL MATCH ({node_pattern}){rel_pattern}
+    WITH collect(DISTINCT n) + collect(DISTINCT m) AS all_nodes,
+         collect(DISTINCT r) AS all_rels
+    UNWIND all_nodes AS node
+    WITH collect(DISTINCT {{
+        id: id(node),
+        labels: labels(node),
+        properties: properties(node)
+    }}) AS nodes, all_rels
+    UNWIND all_rels AS rel
+    RETURN nodes,
+           collect(DISTINCT {{
+               id: id(rel),
+               type: type(rel),
+               start_node: id(startNode(rel)),
+               end_node: id(endNode(rel)),
+               properties: properties(rel)
+           }}) AS relationships
+    """
+
+    data: dict = {
+        "nodes": [],
+        "relationships": []
+    }
+
+    with driver.session() as session:
+        result = session.run(cypher, params)
+        record = result.single()
+
+        if record:
+            # Filter out null nodes (from OPTIONAL MATCH)
+            data["nodes"] = [n for n in record["nodes"] if n["id"] is not None]
+            # Filter out null relationships
+            data["relationships"] = [r for r in record["relationships"] if r["id"] is not None]
+
+    # Don't close the driver here - it should be managed by the caller
+    # driver.close()
+
+    logger.info(f"neo4j_query(): Retrieved {len(data['nodes'])} nodes and {len(data['relationships'])} relationships.")
+
+    if format == "dict":
+        return data
+    else:
+        raise NotImplementedError(f"neo4j_query() says: Unsupported format {format}")
 
 def dump_neo4j_to_json(
     driver,
