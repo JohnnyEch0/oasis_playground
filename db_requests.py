@@ -88,7 +88,7 @@ def dump_neo4j_to_json(
     output_file: str | None = None
     ):
 
-    data = {
+    data: dict = {
         "nodes": [],
         "relationships": []
     }
@@ -217,9 +217,6 @@ def add_nodes_to_row(node_data:Dict, row:Dict ,prefix:str) -> Dict:
             row[f"{prefix}_{key}"] = val
     return row
 
-
-
-
 def convert_db_json_to_table(
     json_data: Dict,
     node_types: str | List[str] = "all",
@@ -276,7 +273,7 @@ def convert_db_json_to_table(
                 for rel in rels_by_start[primary_id]:
                     connected_node = nodes_by_id[rel['end_node']]
 
-                    row = {}
+                    row: dict = {}
 
                     # Determine prefix for start and end nodes
                     start_prefix, end_prefix = label_prefixes(primary_data['label'], connected_node['label'])
@@ -284,12 +281,6 @@ def convert_db_json_to_table(
 
                     # Add primary node properties with prefix
                     row = add_nodes_to_row(primary_data, row=row, prefix=start_prefix)
-
-                    """
-                    for key, val in primary_data.items():
-                        if key != 'id' and key != 'label':
-                            row[f"{start_prefix}_{key}"] = val
-                    """
 
                     # Add relationship type
                     row['relationship'] = rel['type']
@@ -300,17 +291,12 @@ def convert_db_json_to_table(
 
                     # Add connected node properties with prefix
                     row = add_nodes_to_row(connected_node, row=row, prefix=end_prefix)
-                    # for key, val in connected_node.items():
-                    #     if key != 'id' and key != 'label':
-                    #         row[f"{end_prefix}_{key}"] = val
 
                     rows.append(row)
             else:
                 # Primary node with no relationships
                 row = {}
-                for key, val in primary_data.items():
-                    if key != 'id' and key != 'label':
-                        row[f"{primary_data['label']}_{key}"] = val
+                row = add_nodes_to_row(primary_data, row=row, prefix=primary_data['label'])
                 rows.append(row)
 
     else:
@@ -331,9 +317,6 @@ def convert_db_json_to_table(
 
                 # Add start node properties
                 row = add_nodes_to_row(start_node, row=row, prefix=start_prefix)
-                # for key, val in start_node.items():
-                #     if key != 'id' and key != 'label':
-                #         row[f"{start_prefix}_{key}"] = val
 
                 # Add relationship
                 row['relationship'] = rel_type
@@ -344,10 +327,6 @@ def convert_db_json_to_table(
 
                 # Add end node properties
                 row = add_nodes_to_row(end_node, row=row, prefix=end_prefix)
-
-                # for key, val in end_node.items():
-                #     if key != 'id' and key != 'label':
-                #         row[f"{end_prefix}_{key}"] = val
 
                 rows.append(row)
 

@@ -44,5 +44,7 @@ if __name__ == "__main__":
 
     table = db_requests.convert_db_json_to_table(db_to_json[0], primary_node="Student", sort_by_prop="class_code")
     print(table)
+    print(table.to_json())
+    print(table.to_html())
     main()
 
