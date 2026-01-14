@@ -1,6 +1,13 @@
 import random
 import uuid
 import populations.names as names
+TEST_STUDENTS = [
+    ("Alice", "Smith", "S001"),
+    ("Bob", "Johnson", "S002"),
+    ("Charlie", "Williams", "S003"),
+    ("Diana", "Brown", "S004"),
+]
+
 class Student:
     """
     Domain model for a student.
@@ -44,19 +51,13 @@ class Student:
         return students
 
     @staticmethod
-    def generate_testable_students() -> list["Student"]:
+    def generate_testable_students(data=TEST_STUDENTS) -> list["Student"]:
         """
         Generate a fixed set of students for testing.
         """
+        students = []
+        for s in data:
+            students.append(Student(s[0], s[1], s[2]))
+        return students
 
-        return [
-            Student(*ALICE),
-            Student(*BOB),
-            Student(*CHARLIE),
-            Student(*DIANA),
-        ]
 
-ALICE = ("Alice", "Smith", "S001")
-BOB = ("Bob", "Johnson", "S002")
-CHARLIE = ("Charlie", "Williams", "S003")
-DIANA = ("Diana", "Brown", "S004")

@@ -1,5 +1,7 @@
 import random
-
+TEST_CLASSES = [("CS101", "Introduction to Computer Science"),
+                ("MATH201", "Calculus I"),
+                ("PHYS301", "General Physics")]
 
 class Class:
     """
@@ -54,14 +56,16 @@ class Class:
         return classes
 
     @staticmethod
-    def generate_testable_classes() -> list["Class"]:
+    def generate_testable_classes(data=TEST_CLASSES) -> list["Class"]:
         """
         Generate a fixed set of classes for testing.
         """
-        return [CS, MATH, PHYS
+        classes = []
+        for c in data:
+            classes.append(Class(c[0], c[1]))
 
-        ]
+        return classes
 
-CS = Class("CS101", "Introduction to Computer Science")
-MATH = Class("MATH201", "Calculus I")
-PHYS = Class("PHYS301", "General Physics")
+
+
+

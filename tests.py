@@ -1,5 +1,36 @@
 import logging
+from populations._students import TEST_STUDENTS
+
 logger = logging.getLogger("Tests")
+
+def fetch_nodes_test(driver):
+    from db_requests import fetch_nodes
+
+    # basic fetch nodes tests
+    r = fetch_nodes(driver, label="Student")
+    assert len(r) == 4
+    assert r[0]["l_name"] in [s[1] for s in TEST_STUDENTS], f"Unexpected last name {r[0]['l_name']}"
+    r = fetch_nodes(driver, label="Cookie")
+    assert r == None, f"Expected None, got {r}"
+
+    # Injection test
+    try:
+        r = fetch_nodes(driver, label="Student`; DELETE")
+        raise AssertionError("Expected ValueError for invalid label, but none was raised.")
+    except ValueError:
+        r = None
+
+    # limit test
+    r = fetch_nodes(driver, label="Student", limit=2)
+    assert len(r) == 2, f"Expected 2, got {len(r)}"
+
+    # where test
+    r = fetch_nodes(driver, label="Student", where="n.f_name = 'Alice'")
+    assert len(r) == 1, f"Expected 1, got {len(r)}"
+    assert r[0]["f_name"] in [s[0] for s in TEST_STUDENTS], f"Expected Alice, got {r[0]['f_name']}"
+    r = fetch_nodes(driver=driver, label="Class", where="n.class_code = 'CS101'")
+    assert len(r) == 1, f"Expected 1, got {len(r)}"
+    assert r[0]["class_code"] == "CS101", f"Expected CS101, got {r[0]['class_code']}"
 
 def test_neo4j_query_school(driver):
     """
@@ -12,29 +43,10 @@ def test_neo4j_query_school(driver):
     """
     from db_requests import neo4j_query
     logger.info("__________Starting test_neo4j_query_school__________")
-    from populations._students import ALICE, BOB, CHARLIE, DIANA
-    from populations._classes import CS, MATH, PHYS
 
-    # Test 1: Request Students only
-    students = neo4j_query(driver, node_labels=["Student"])
-    from printers import print_graph_dict
-    names = { (s["properties"]["f_name"], s["properties"]["l_name"]) for s in students["nodes"]}
-    assert names == {(ALICE[0], ALICE[1]), (BOB[0], BOB[1]), (CHARLIE[0], CHARLIE[1]), (DIANA[0], DIANA[1])}
-    logger.info("Test 1 passed.")
+    fetch_nodes_test(driver)
 
 
-    # Test 2: Request Classes only
-    classes = neo4j_query(driver, node_labels=["Class"])
-    print(classes)
-    class_titles = { c["properties"]["class_code"] for c in classes["nodes"] if c["labels"] == ["Class"] }
-    print(class_titles)
-    assert class_titles == {CS.class_code, MATH.class_code, PHYS.class_code}
-    logger.info("Test 2 passed.")
-
-    # Test 3: Students+Filter
-    filtered_students = neo4j_query(driver, node_labels=["Student"], filters={"f_name": "Alice"})
-    assert len(filtered_students["nodes"]) == 1
-    assert filtered_students["nodes"][0]["properties"]["l_name"] == "Smith"
 
 
 
