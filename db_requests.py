@@ -83,6 +83,24 @@ def print_graph_summary(driver: Driver) -> None:
 
         print("\n===================================\n")
 
+def fetch_nodes(driver, label, limit=None, where=None):
+    base_query = f"MATCH (n:`{label}`)"
+    if where:
+        base_query += f" WHERE {where}"
+    base_query += " RETURN n"
+    if limit:
+        base_query += f" LIMIT {limit}"
+    with driver.session() as session:
+        try:
+            records = session.run(base_query).data()
+        except Exception as e:
+            logger.error(f"Error fetching nodes: {e}")
+            return None
+    print(records)
+
+def fetch_relationships(driver, rel_type, limit=None, where=None):
+
+
 def neo4j_query(
         driver: Driver,
         node_labels: list[str] | None = None,
@@ -165,7 +183,7 @@ def neo4j_query(
             # Filter out null relationships
             data["relationships"] = [r for r in record["relationships"] if r["id"] is not None]
 
-    # Don't close the driver here - it should be managed by the caller
+    # Driver closing may be managed by the caller later??
     # driver.close()
 
     logger.info(f"neo4j_query(): Retrieved {len(data['nodes'])} nodes and {len(data['relationships'])} relationships.")

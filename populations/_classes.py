@@ -52,3 +52,16 @@ class Class:
             classes.append(Class(class_code, title))
 
         return classes
+
+    @staticmethod
+    def generate_testable_classes() -> list["Class"]:
+        """
+        Generate a fixed set of classes for testing.
+        """
+        return [CS, MATH, PHYS
+
+        ]
+
+CS = Class("CS101", "Introduction to Computer Science")
+MATH = Class("MATH201", "Calculus I")
+PHYS = Class("PHYS301", "General Physics")

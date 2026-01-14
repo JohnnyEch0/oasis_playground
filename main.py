@@ -19,14 +19,22 @@ with GraphDatabase.driver(URI, auth=AUTH) as driver:
         print(e)
         sys.exit(1)
 
-def main():
+def main(tests):
+    if not tests:
+        return 0
+    for test in tests:
+        logger.info(f"Running test: {test.__name__}")
+
+        test(GraphDatabase.driver(URI, auth=AUTH))
+        logger.info(f"Test {test.__name__} passed.")
+
     pass
 
 if __name__ == "__main__":
     import parser
     args = parser.parse()
-    D = GraphDatabase.driver(URI, auth=AUTH)
-    # Delete DB?
+
+    # Delete DB
     if args.k:
         with GraphDatabase.driver(URI, auth=AUTH) as driver:
             with driver.session() as session:
@@ -34,7 +42,7 @@ if __name__ == "__main__":
         print("Deleted the Database.")
 
     import db_populate
-    db_populate.main(driver=GraphDatabase.driver(URI, auth=AUTH), args=args)
+    tests = db_populate.main(driver=GraphDatabase.driver(URI, auth=AUTH), args=args, testing=args.t)
 
     db_requests.print_graph_summary(driver=GraphDatabase.driver(URI, auth=AUTH))
 
@@ -51,5 +59,9 @@ if __name__ == "__main__":
     enrolled = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Student"], rel_types=["ENROLLED_IN"])
     printers.print_graph_dict(enrolled)
 
-    main()
+    # New Graph Requests examples
+    db_requests.fetch_nodes(driver=GraphDatabase.driver(URI, auth=AUTH), label="Student")
+    db_requests.fetch_nodes(driver=GraphDatabase.driver(URI, auth=AUTH), label="Student", where="n.f_name = 'Alice'")
+    db_requests.fetch_relationships(driver=GraphDatabase.driver(URI, auth=AUTH), rel_type="ENROLLED_IN")
+    # main(tests)
 

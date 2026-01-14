@@ -42,3 +42,21 @@ class Student:
             students.append(Student(f_name, l_name))
 
         return students
+
+    @staticmethod
+    def generate_testable_students() -> list["Student"]:
+        """
+        Generate a fixed set of students for testing.
+        """
+
+        return [
+            Student(*ALICE),
+            Student(*BOB),
+            Student(*CHARLIE),
+            Student(*DIANA),
+        ]
+
+ALICE = ("Alice", "Smith", "S001")
+BOB = ("Bob", "Johnson", "S002")
+CHARLIE = ("Charlie", "Williams", "S003")
+DIANA = ("Diana", "Brown", "S004")

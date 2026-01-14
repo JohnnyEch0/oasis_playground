@@ -6,8 +6,7 @@ from populations._classes import *
 
 def enroll_students_randomly(driver, students, classes, max_classes_per_student=3):
     for student in students:
-        num_classes = random.randint(1, max_classes_per_student)
-        chosen_classes = random.sample(classes, num_classes)
+        chosen_classes = random.sample(classes, 2)
 
         for c in chosen_classes:
             student.enroll(c.class_code)
@@ -21,9 +20,15 @@ def enroll_students_randomly(driver, students, classes, max_classes_per_student=
                 to_key={"class_code": c.class_code},
             )
 
-def main(driver):
+def main(driver, testing=False):
+
     print("Creating Classes")
-    classes = Class.generate_random_classes(4)
+    if testing:
+        classes = Class.generate_testable_classes()
+        students = Student.generate_testable_students()
+    else:
+        classes = Class.generate_random_classes(4)
+        students = Student.generate_random_students(random.randint(3, 8))
     for c in classes:
         populations.helpers.add_node(
         driver,
@@ -31,8 +36,8 @@ def main(driver):
         key_props={"class_code": c.class_code},
         other_props={"title": c.title},
     )
+
     print("Creating Students")
-    students = Student.generate_random_students(random.randint(3, 8))
     for student in students:
         populations.helpers.add_node(driver,
                                      "Student",
