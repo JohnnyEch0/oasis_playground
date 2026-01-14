@@ -4,7 +4,6 @@ import logging
 
 import db_requests
 import printers
-import tests
 
 logger = logging.getLogger("Main")
 logging.basicConfig(level=logging.INFO)
@@ -19,16 +18,8 @@ with GraphDatabase.driver(URI, auth=AUTH) as driver:
         print(e)
         sys.exit(1)
 
-def main(tests):
-    if not tests:
-        return 0
-    for test in tests:
-        logger.info(f"Running test: {test.__name__}")
-
-        test(GraphDatabase.driver(URI, auth=AUTH))
-        logger.info(f"Test {test.__name__} passed.")
-
-    pass
+def main():
+    return 0
 
 if __name__ == "__main__":
     import parser
@@ -42,8 +33,14 @@ if __name__ == "__main__":
         print("Deleted the Database.")
 
     import db_populate
-    t = db_populate.main(driver=GraphDatabase.driver(URI, auth=AUTH), args=args, testing=args.t)
+    db_populate.main(driver=GraphDatabase.driver(URI, auth=AUTH), args=args, testing=args.t)
     db_requests.print_graph_summary(driver=GraphDatabase.driver(URI, auth=AUTH))
+    json = db_requests.dump_neo4j_to_json(driver=GraphDatabase.driver(URI, auth=AUTH))
+    print(db_requests.convert_db_json_to_table(json[0]))
 
-    main(t)
+    # printers.print_json_table(db_requests.convert_db_json_to_table(json[0]))
+
+    main()
+    print("All done!")
+
 

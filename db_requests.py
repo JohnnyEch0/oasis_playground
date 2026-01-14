@@ -110,7 +110,9 @@ def fetch_nodes(driver: Driver,
     if not label_validation(label):
         logger.error(f"fetch_nodes(): Invalid label {label}.")
         raise ValueError(f"Invalid label {label}.")
-
+    if not isinstance(limit, (type(None), int)) or (isinstance(limit, int) and limit <= 0):
+        logger.error(f"fetch_nodes(): Invalid limit {limit}. Must be None or positive integer.")
+        raise ValueError(f"Invalid limit {limit}. Must be None or positive integer.")
     # Cypher query construction
     base_query = f"MATCH (n:`{label}`)"
     params = {}

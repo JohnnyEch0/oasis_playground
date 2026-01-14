@@ -1,16 +1,14 @@
 from neo4j import GraphDatabase
 import sys
-import tests
+import tests.fetch_nodes_test as fetch_nodes_test
 
 def main(driver, args, testing=False):
     if args.d == "friends":
         import populations.friends as friends
         module = friends
-        t = None
     elif args.d == "school":
         import populations.school as school
         module = school
-        t = [tests.test_neo4j_query_school]
     print(f"Starting db population with {module.__name__}")
 
     with driver:
@@ -20,4 +18,3 @@ def main(driver, args, testing=False):
             print(f"[ERROR] db_populates Main()- {e}")
             sys.exit(1)
     print("DB Population Complete.")
-    return t
