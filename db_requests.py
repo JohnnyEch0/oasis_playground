@@ -115,7 +115,7 @@ def fetch_nodes(driver: Driver, label, limit=None, where=None) -> list[dict] | N
             records = session.run(base_query).data()
             if not records:
                 logger.info(f"fetch_nodes(): No nodes found with label {label}.")
-                return None
+                return []
             else:
                 logger.info(f"fetch_nodes(): Retrieved {len(records)} nodes with label {label}.")
                 # remove the "n" dictionary layer
