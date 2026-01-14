@@ -8,17 +8,45 @@ def fetch_nodes_test(driver):
 
     # basic fetch nodes tests
     r = fetch_nodes(driver, label="Student")
-    assert len(r) == 4
+    assert len(r) == len(TEST_STUDENTS), f"Expected {len(TEST_STUDENTS)}, got {len(r)}"
     assert r[0]["l_name"] in [s[1] for s in TEST_STUDENTS], f"Unexpected last name {r[0]['l_name']}"
     r = fetch_nodes(driver, label="Cookie")
     assert r == [], f"Expected None, got {r}"
 
     # Injection test
+    # via label
+    injection_labels = [
+        "Student`; DELETE",
+        "Student`) DETACH DELETE (n) //",
+        "Student' OR '1'='1",
+        "Student; DROP DATABASE",
+        "Student$(echo hacked)",
+        "Student|rm -rf",
+        "Student<script>alert(1)</script>",
+        "Student--comment",
+        "Student/*comment*/",
+        "Student\\nDELETE"
+    ]
+    for inj_label in injection_labels:
+        try:
+            fetch_nodes(driver, label=inj_label)
+            raise AssertionError("Expected ValueError for injection-tests, but none was raised.")
+        except ValueError:
+            pass
+    # via where_props
+    inj_prompt = {"f_name' DELETE (n) //": "Alice"}
+    safe_inj_promt = {"f_name": "Alice'; DELETE (n) //"}
+
     try:
-        r = fetch_nodes(driver, label="Student`; DELETE")
-        raise AssertionError("Expected ValueError for invalid label, but none was raised.")
+        fetch_nodes(driver, label="Student", where_props=inj_prompt)
+        raise AssertionError(f"Expected ValueError for injection-tests, but none was raised. {inj_prompt=}")
     except ValueError:
-        r = None
+        pass
+    assert fetch_nodes(driver, label="Student", where_props=safe_inj_promt) == [], f"Expected safe injection to return empty list, got {fetch_nodes(driver, label='Student', where_props=safe_inj_promt)}"
+
+    # Students still present?
+    assert len(fetch_nodes(driver, label="Student")) == len(TEST_STUDENTS), "Students missing after injection tests."
+
 
     # limit test
     r = fetch_nodes(driver, label="Student", limit=2)
@@ -28,9 +56,16 @@ def fetch_nodes_test(driver):
     r = fetch_nodes(driver, label="Student", where_props={"f_name": "Alice"})
     assert len(r) == 1, f"Expected 1, got {len(r)}"
     assert r[0]["f_name"] in [s[0] for s in TEST_STUDENTS], f"Expected Alice, got {r[0]['f_name']}"
+
+    r = fetch_nodes(driver, label="Student", where_props={"l_name": "Johnson", "f_name": "Bob"})
+    assert len(r) == 1, f"Expected 1, got {len(r)}"
+    assert r[0]["l_name"] == "Johnson" and r[0]["f_name"] == "Bob", f"Expected Bob Johnson, got {r[0]['f_name']} {r[0]['l_name']}"
+
     r = fetch_nodes(driver=driver, label="Class", where_props={"class_code": "CS101"})
     assert len(r) == 1, f"Expected 1, got {len(r)}"
     assert r[0]["class_code"] == "CS101", f"Expected CS101, got {r[0]['class_code']}"
+
+
 
 def test_neo4j_query_school(driver):
     """

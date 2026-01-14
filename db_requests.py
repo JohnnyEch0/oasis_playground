@@ -121,7 +121,7 @@ def fetch_nodes(driver: Driver,
                 logger.error(f"fetch_nodes(): Invalid property key {key}.")
                 raise ValueError(f"Invalid property key {key}.")
             param_name = f"prop_{key}"
-            conditions.append(f"n.`{key}` = ${param_name}")
+            conditions.append(f"n.{key} = ${param_name}")
             params[param_name] = value
 
         base_query += " WHERE " + " AND ".join(conditions)
