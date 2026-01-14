@@ -4,7 +4,7 @@ import logging
 
 import db_requests
 import printers
-
+import tests
 
 logger = logging.getLogger("Main")
 logging.basicConfig(level=logging.INFO)
@@ -42,8 +42,7 @@ if __name__ == "__main__":
         print("Deleted the Database.")
 
     import db_populate
-    tests = db_populate.main(driver=GraphDatabase.driver(URI, auth=AUTH), args=args, testing=args.t)
-
+    t = db_populate.main(driver=GraphDatabase.driver(URI, auth=AUTH), args=args, testing=args.t)
     db_requests.print_graph_summary(driver=GraphDatabase.driver(URI, auth=AUTH))
 
     # Simple pronting of Nodes and Relationships
@@ -54,14 +53,14 @@ if __name__ == "__main__":
     # print(table)
     # print(table.to_json())
     # print(table.to_html())
-    students = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Student"])
-    classes = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Class"])
-    enrolled = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Student"], rel_types=["ENROLLED_IN"])
-    printers.print_graph_dict(enrolled)
+    # students = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Student"])
+    # classes = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Class"])
+    # enrolled = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Student"], rel_types=["ENROLLED_IN"])
+    # printers.print_graph_dict(enrolled)
 
     # New Graph Requests examples
     db_requests.fetch_nodes(driver=GraphDatabase.driver(URI, auth=AUTH), label="Student")
     db_requests.fetch_nodes(driver=GraphDatabase.driver(URI, auth=AUTH), label="Student", where="n.f_name = 'Alice'")
     db_requests.fetch_relationships(driver=GraphDatabase.driver(URI, auth=AUTH), rel_type="ENROLLED_IN")
-    # main(tests)
+    main(t)
 
