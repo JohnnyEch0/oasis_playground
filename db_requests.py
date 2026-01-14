@@ -1,6 +1,8 @@
 from neo4j import Driver
 import json
 import logging
+from neo4j import Driver
+from neo4j.exceptions import Neo4jError
 logger = logging.getLogger("Main")
 
 
@@ -83,23 +85,53 @@ def print_graph_summary(driver: Driver) -> None:
 
         print("\n===================================\n")
 
-def fetch_nodes(driver, label, limit=None, where=None):
+def label_validation(label: str) -> bool:
+    """Sketch. Validates that the label is alphanumeric with underscores only."""
+    if not label.replace("_", "").isalnum():
+        logger.error(f"Invalid label format: {label}")
+        return False
+    return True
+
+def fetch_nodes(driver: Driver, label, limit=None, where=None) -> list[dict] | None:
+    """
+    Returns a List of dictionaries with the node data OR None.
+    """
+    logger.info(f"fetch_nodes(\n    {label=}\n    {limit=}\n    {where=}\n):")
+    if not label_validation(label):
+        logger.error(f"fetch_nodes(): Invalid label {label}.")
+        raise ValueError(f"Invalid label {label}.")
+
+    # Cypher query construction
     base_query = f"MATCH (n:`{label}`)"
     if where:
         base_query += f" WHERE {where}"
     base_query += " RETURN n"
     if limit:
         base_query += f" LIMIT {limit}"
+
+
     with driver.session() as session:
         try:
             records = session.run(base_query).data()
+            if not records:
+                logger.info(f"fetch_nodes(): No nodes found with label {label}.")
+                return None
+            else:
+                logger.info(f"fetch_nodes(): Retrieved {len(records)} nodes with label {label}.")
+                # remove the "n" dictionary layer
+                return [record["n"] for record in records]
+
+        except Neo4jError as e:
+            logger.error(f"Neo4jError fetching nodes: {e}")
+            raise e
         except Exception as e:
             logger.error(f"Error fetching nodes: {e}")
-            return None
-    print(records)
+            raise e
+
+
 
 def fetch_relationships(driver, rel_type, limit=None, where=None):
-
+    pass
 
 def neo4j_query(
         driver: Driver,
