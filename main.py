@@ -58,9 +58,5 @@ if __name__ == "__main__":
     # enrolled = db_requests.neo4j_query(driver=GraphDatabase.driver(URI, auth=AUTH), node_labels=["Student"], rel_types=["ENROLLED_IN"])
     # printers.print_graph_dict(enrolled)
 
-    # New Graph Requests examples
-    db_requests.fetch_nodes(driver=GraphDatabase.driver(URI, auth=AUTH), label="Student")
-    db_requests.fetch_nodes(driver=GraphDatabase.driver(URI, auth=AUTH), label="Student", where="n.f_name = 'Alice'")
-    db_requests.fetch_relationships(driver=GraphDatabase.driver(URI, auth=AUTH), rel_type="ENROLLED_IN")
     main(t)
 

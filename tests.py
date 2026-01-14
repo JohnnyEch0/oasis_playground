@@ -11,7 +11,7 @@ def fetch_nodes_test(driver):
     assert len(r) == 4
     assert r[0]["l_name"] in [s[1] for s in TEST_STUDENTS], f"Unexpected last name {r[0]['l_name']}"
     r = fetch_nodes(driver, label="Cookie")
-    assert r == None, f"Expected None, got {r}"
+    assert r == [], f"Expected None, got {r}"
 
     # Injection test
     try:
@@ -25,10 +25,10 @@ def fetch_nodes_test(driver):
     assert len(r) == 2, f"Expected 2, got {len(r)}"
 
     # where test
-    r = fetch_nodes(driver, label="Student", where="n.f_name = 'Alice'")
+    r = fetch_nodes(driver, label="Student", where_props={"f_name": "Alice"})
     assert len(r) == 1, f"Expected 1, got {len(r)}"
     assert r[0]["f_name"] in [s[0] for s in TEST_STUDENTS], f"Expected Alice, got {r[0]['f_name']}"
-    r = fetch_nodes(driver=driver, label="Class", where="n.class_code = 'CS101'")
+    r = fetch_nodes(driver=driver, label="Class", where_props={"class_code": "CS101"})
     assert len(r) == 1, f"Expected 1, got {len(r)}"
     assert r[0]["class_code"] == "CS101", f"Expected CS101, got {r[0]['class_code']}"
 
