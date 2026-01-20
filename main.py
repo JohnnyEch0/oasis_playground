@@ -35,10 +35,11 @@ if __name__ == "__main__":
     import db_populate
     db_populate.main(driver=GraphDatabase.driver(URI, auth=AUTH), args=args, testing=args.t)
     db_requests.print_graph_summary(driver=GraphDatabase.driver(URI, auth=AUTH))
-    json = db_requests.dump_neo4j_to_json(driver=GraphDatabase.driver(URI, auth=AUTH))
-    print(db_requests.convert_db_json_to_table(json[0]))
+    # json = db_requests.dump_neo4j_to_json(driver=GraphDatabase.driver(URI, auth=AUTH))
+    # print(db_requests.convert_db_json_to_table(json[0]))
 
     # printers.print_json_table(db_requests.convert_db_json_to_table(json[0]))
+    print(db_requests.fetch_nodes(driver=GraphDatabase.driver(URI, auth=AUTH), label="Student", limit=5))
 
     main()
     print("All done!")
