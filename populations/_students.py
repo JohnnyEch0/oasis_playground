@@ -6,6 +6,14 @@ TEST_STUDENTS = [
     ("Bob", "Johnson", "S002"),
     ("Charlie", "Williams", "S003"),
     ("Diana", "Brown", "S004"),
+    ("Ethan",      "Miller",      "S005"),
+    ("Fiona",      "Davis",       "S006"),
+    ("Greg",       "Garcia",      "S007"),
+    ("Hannah",     "Rodriguez",   "S008"),
+    ("Ian",        "Martinez",    "S009"),
+    ("Julia",      "Lopez",       "S010"),
+    ("Kevin",      "Hernandez",   "S011"),
+    ("Laura",      "Wilson",      "S012")
 ]
 
 class Student:
